@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TwinMind Copilot</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo">TwinMind</div>
+  <div style="display:flex; gap:10px; align-items:center;">
+    <button id="exportBtn">Export</button>
+    <button id="settingsBtn">Settings</button>
+  </div>
+  
+</header>
+
+<div class="columns">
+
+  <!-- Column 1: Transcript -->
+  <div class="col">
+    <div class="col-header">
+      <span>Transcript</span>
+     
+      <span id="recStatus" style="color:#555">● idle</span>
+      
+      
+    </div>
+     <div class="transcript-controls">
+    <span id="timer" style="font-size:12px; color:#555; display:none;">00:00</span>
+    <button class="mic-btn idle" id="micBtn">🎙 Start</button>
+  </div>
+    <div class="col-body" id="transcriptBody">
+      <div class="empty-state">Press start to begin recording</div>
+    </div>
+  </div>
+
+  <!-- Column 2: Suggestions (placeholder for now) -->
+<div class="col">
+  <div class="col-header">
+    <span>Live Suggestions</span>
+    <button id="refreshBtn" disabled>Refresh</button>
+  </div>
+  <div class="col-body" id="suggestBody">
+    <div class="empty-state" id="suggestEmpty">
+      Suggestions will appear once you start speaking
+    </div>
+  </div>
+</div>
+
+  <!-- Column 3: Chat (placeholder for now) -->
+<div class="col" id="chatCol">
+  <div class="col-header">
+    <span>Chat</span>
+    <span id="chatCount" style="color:#555; font-size:11px;">0 messages</span>
+  </div>
+
+  <!-- Messages area -->
+  <div id="chatMessages" class="chat-messages"></div>
+
+  <!-- Input area -->
+  <div class="chat-input-row">
+    <textarea
+      id="chatInput"
+      class="chat-input"
+      placeholder="Ask anything about the conversation…"
+      rows="1"
+    ></textarea>
+    <button id="sendBtn" disabled>↑</button>
+  </div>
+</div>
+
+</div>
+<!-- Settings Modal -->
+<div id="settingsModal" class="modal-overlay hidden">
+  <div class="modal">
+
+    <div class="modal-header">
+      <span>Settings</span>
+      <button id="closeSettings">✕</button>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="field-group">
+        <label class="field-label">Groq API Key</label>
+        <div class="field-desc">Your key is stored in your browser only — never sent to our servers</div>
+        <input
+          id="inputApiKey"
+          type="password"
+          class="field-input"
+          placeholder="gsk_..."
+        />
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">Suggestion interval (seconds)</label>
+          <input id="inputInterval" type="number" class="field-input" value="30" min="10" max="120" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Suggestion context (words)</label>
+          <input id="inputSuggestCtx" type="number" class="field-input" value="600" min="100" max="2000" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Chat context (words)</label>
+        <input id="inputChatCtx" type="number" class="field-input" value="1500" min="200" max="4000" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Suggestion Prompt</label>
+        <textarea id="inputSuggestPrompt" class="field-textarea"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Chat System Prompt</label>
+        <textarea id="inputChatPrompt" class="field-textarea"></textarea>
+      </div>
+      <div class="field-group">
+  <label class="field-label">Expanded Answer Prompt (on suggestion click)</label>
+  <textarea id="inputExpandPrompt" class="field-textarea"></textarea>
+</div>
+
+    </div>
+
+    <div class="modal-footer">
+      <button id="resetSettings">Reset defaults</button>
+      <button id="saveSettings">Save</button>
+    </div>
+
+  </div>
+</div>
+
+ <script src="/static/app.js"></script>
+</body>
+</html>
