@@ -48,4 +48,5 @@ Everything is configurable from the settings modal:
 - Context window size for chat
 
 ## Live Link
+https://twin-mind-live-suggestions-1--yashvivaghela.replit.app/
 
